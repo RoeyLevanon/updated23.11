@@ -1,6 +1,6 @@
 package com.example.myapplication;
 
-public abstract class Person {
+public abstract class Person implements FirebaseEntity {
     protected String fullName;
     protected String phone;
 
@@ -19,4 +19,14 @@ public abstract class Person {
 
     // פעולה אבסטרקטית שכל מחלקה יורשת חייבת לממש
     public abstract String getPersonRoleDescription();
+
+    @Override
+    public String getEntityId() {
+        return phone != null ? phone : "unknown";
+    }
+
+    @Override
+    public String getSummaryInfo() {
+        return fullName + " - " + getPersonRoleDescription();
+    }
 }

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="#FFFFFF"
+    android:elevation="2dp">
+
+    <TextView
+        android:id="@+id/tvMgrItemTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="כותרת"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#111111" />
+
+    <TextView
+        android:id="@+id/tvMgrItemDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="תיאור"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="3dp" />
+
+    <TextView
+        android:id="@+id/tvMgrItemTag"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="פרטים"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#0D47A1"
+        android:layout_marginTop="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnMgrEdit"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="עריכה"
+            android:textSize="12sp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnMgrDelete"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="מחיקה"
+            android:textSize="12sp"
+            android:textColor="#B71C1C"
+            app:strokeColor="#B71C1C" />
+    </LinearLayout>
+
+</LinearLayout>

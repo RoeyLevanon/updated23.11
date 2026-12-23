@@ -26,8 +26,20 @@
         android:textColor="#1B5E20"
         android:textStyle="bold"
         android:gravity="center"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvEventCouple"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="15sp"
+        android:textColor="#455A64"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:visibility="gone"
         android:layout_marginTop="4dp"
-        android:layout_marginBottom="18dp" />
+        android:layout_marginBottom="14dp" />
 
     <!-- 3 הכפתורים הראשיים -->
     <Button
@@ -36,6 +48,7 @@
         android:layout_height="52dp"
         android:text="תפריט &quot;ימה&quot;"
         android:textSize="16sp"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="10dp" />
 
     <LinearLayout
@@ -117,6 +130,17 @@
             android:textStyle="bold"
             android:textColor="#333333"
             android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvEmptyMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="עדיין לא הוזנו פריטים בקטגוריה זו"
+            android:textSize="15sp"
+            android:textColor="#777777"
+            android:gravity="center"
+            android:padding="18dp"
+            android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvMenu"

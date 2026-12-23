@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="#F5F7F8">
+
+    <EditText
+        android:id="@+id/etCatalogSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="חפש לפי שם, תיאור או תוספת..."
+        android:inputType="text"
+        android:textDirection="rtl"
+        android:gravity="right|center_vertical"
+        android:padding="10dp"
+        android:background="#FFFFFF"
+        android:layout_marginBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <TextView
+            android:id="@+id/tvPickerCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="נבחרו 0"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+
+        <Button
+            android:id="@+id/btnSelectAllVisible"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="סמן הכל"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnClearVisible"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="נקה הכל"
+            android:textSize="12sp"
+            android:textColor="#B71C1C" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvPickerEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="לא נמצאו פריטים תואמים במאגר"
+        android:textSize="14sp"
+        android:textColor="#607D8B"
+        android:gravity="center"
+        android:padding="16dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCatalogPicker"
+        android:layout_width="match_parent"
+        android:layout_height="320dp" />
+
+</LinearLayout>

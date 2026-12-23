@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <EditText
+            android:id="@+id/etDishName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="שם המנה / העמדה"
+            android:inputType="textCapSentences"
+            android:textDirection="rtl"
+            android:gravity="right|center_vertical"
+            android:layout_marginBottom="10dp" />
+
+        <EditText
+            android:id="@+id/etDishDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="תיאור"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:textDirection="rtl"
+            android:gravity="right|top"
+            android:layout_marginBottom="10dp" />
+
+        <!-- שדות ייחודיים לעמדת קבלת פנים -->
+        <LinearLayout
+            android:id="@+id/llReceptionFields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etStationNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="מספר עמדה"
+                android:inputType="number"
+                android:layout_marginBottom="10dp" />
+
+            <EditText
+                android:id="@+id/etLocationArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="מיקום באולם (למשל: מרפסת הים)"
+                android:inputType="text"
+                android:textDirection="rtl"
+                android:gravity="right|center_vertical" />
+        </LinearLayout>
+
+        <!-- שדה ייחודי למנת שף -->
+        <CheckBox
+            android:id="@+id/cbSharedOnTable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="מנת שף למרכז השולחן (לא מסומן = אישית)"
+            android:visibility="gone" />
+
+        <!-- שדות ייחודיים למנה עיקרית -->
+        <LinearLayout
+            android:id="@+id/llMainFields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etSideDish"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="תוספת (למשל: תפוחי אדמה מדורה)"
+                android:inputType="text"
+                android:textDirection="rtl"
+                android:gravity="right|center_vertical"
+                android:layout_marginBottom="8dp" />
+
+            <CheckBox
+                android:id="@+id/cbVegetarian"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="מנה צמחונית / טבעונית" />
+        </LinearLayout>
+
+        <!-- מוצג רק בהוספת מנה חדשה מתוך מסך הזוג -->
+        <CheckBox
+            android:id="@+id/cbSaveToCatalog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="שמור גם במאגר האולם לשימוש עתידי"
+            android:layout_marginTop="10dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</ScrollView>

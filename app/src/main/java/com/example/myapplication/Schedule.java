@@ -12,39 +12,146 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Schedule extends AppCompatActivity {
 
+    private TextView tvScheduleTitle, tvScheduleEmpty;
     private RecyclerView rvSchedule;
     private Button btnBack;
+    private final List<Displayable> events = new ArrayList<>();
+    private ScheduleAdapter adapter;
+
+    private DatabaseReference rootRef;
+    private String currentActiveEventId = null;
+    private DatabaseReference activeCoupleRef, activeScheduleRef;
+    private ValueEventListener activeEventIdListener, coupleListener, scheduleListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.schedule);
 
+        tvScheduleTitle = findViewById(R.id.tvScheduleTitle);
+        tvScheduleEmpty = findViewById(R.id.tvScheduleEmpty);
         rvSchedule = findViewById(R.id.rvSchedule);
         btnBack = findViewById(R.id.btnBack);
-
-        List<String[]> events = new ArrayList<>();
-        events.add(new String[]{"19:30", "קבלת פנים ועמדות שף", "מוזיקה חיה ודרינק ראשון בגן"});
-        events.add(new String[]{"20:30", "חופה וקידושין", "התכנסות ברחבת החופה המרכזית"});
-        events.add(new String[]{"21:15", "מנות שף ועיקריות", "הגשה לשולחנות וברכות"});
-        events.add(new String[]{"22:30", "מסיבת ריקודים וקינוחים", "פתיחת רחבת הריקודים ובר מתוקים"});
-        events.add(new String[]{"00:00", "סיום האירוע ומשוב", "קבלת התראה לדירוג החוויה"});
+        rootRef = FirebaseDatabase.getInstance().getReference();
 
         rvSchedule.setLayoutManager(new LinearLayoutManager(this));
-        rvSchedule.setAdapter(new ScheduleAdapter(events));
+        adapter = new ScheduleAdapter(events);
+        rvSchedule.setAdapter(adapter);
+
+        EventRepository.seedDefaultEventIfNeeded(rootRef);
+        listenToActiveEvent();
 
         btnBack.setOnClickListener(v -> finish());
     }
 
-    private static class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.ScheduleViewHolder> {
-        private final List<String[]> scheduleList;
+    private void listenToActiveEvent() {
+        activeEventIdListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String eventId = snapshot.getValue(String.class);
+                if (eventId == null || eventId.trim().isEmpty()) {
+                    eventId = EventRepository.DEFAULT_EVENT_ID;
+                }
+                if (!eventId.equals(currentActiveEventId)) {
+                    attachScheduleListeners(eventId);
+                }
+            }
 
-        ScheduleAdapter(List<String[]> scheduleList) {
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                if (currentActiveEventId == null) {
+                    attachScheduleListeners(EventRepository.DEFAULT_EVENT_ID);
+                }
+            }
+        };
+        rootRef.child(EventRepository.NODE_ACTIVE_EVENT).addValueEventListener(activeEventIdListener);
+    }
+
+    private void attachScheduleListeners(String eventId) {
+        detachScheduleListeners();
+        currentActiveEventId = eventId;
+
+        DatabaseReference eventRef = rootRef.child(EventRepository.NODE_EVENTS).child(eventId);
+        activeCoupleRef = eventRef.child("coupleName");
+        activeScheduleRef = eventRef.child(EventRepository.NODE_SCHEDULE);
+
+        coupleListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String couple = snapshot.getValue(String.class);
+                if (couple != null && !couple.trim().isEmpty()) {
+                    tvScheduleTitle.setText("לוח זמנים - " + couple);
+                } else {
+                    tvScheduleTitle.setText("לוח זמנים לאירוע");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        };
+
+        scheduleListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<ScheduleEvent> firebaseEvents = new ArrayList<>();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    ScheduleEvent event = child.getValue(ScheduleEvent.class);
+                    if (event != null) {
+                        if (event.getEventId() == null) event.setEventId(child.getKey());
+                        firebaseEvents.add(event);
+                    }
+                }
+                EventRepository.sortScheduleEvents(firebaseEvents);
+
+                events.clear();
+                events.addAll(firebaseEvents);
+                tvScheduleEmpty.setVisibility(events.isEmpty() ? View.VISIBLE : View.GONE);
+                adapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                // ממשיך להציג את הנתונים האחרונים שנטענו
+            }
+        };
+
+        activeCoupleRef.addValueEventListener(coupleListener);
+        activeScheduleRef.addValueEventListener(scheduleListener);
+    }
+
+    private void detachScheduleListeners() {
+        if (activeCoupleRef != null && coupleListener != null) {
+            activeCoupleRef.removeEventListener(coupleListener);
+        }
+        if (activeScheduleRef != null && scheduleListener != null) {
+            activeScheduleRef.removeEventListener(scheduleListener);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        detachScheduleListeners();
+        if (activeEventIdListener != null) {
+            rootRef.child(EventRepository.NODE_ACTIVE_EVENT).removeEventListener(activeEventIdListener);
+        }
+    }
+
+    private static class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.ScheduleViewHolder> {
+        private final List<Displayable> scheduleList;
+
+        ScheduleAdapter(List<Displayable> scheduleList) {
             this.scheduleList = scheduleList;
         }
 
@@ -57,10 +164,10 @@ public class Schedule extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull ScheduleViewHolder holder, int position) {
-            String[] row = scheduleList.get(position);
-            holder.tvTime.setText(row[0] + " - " + row[1]);
-            holder.tvDesc.setText(row[2]);
-            holder.tvTag.setText("לו\"ז אירוע");
+            Displayable item = scheduleList.get(position);
+            holder.tvTime.setText(item.getDisplayTitle());
+            holder.tvDesc.setText(item.getDisplaySubtitle());
+            holder.tvTag.setText(item.getDisplayTag());
         }
 
         @Override

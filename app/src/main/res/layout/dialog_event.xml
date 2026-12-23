@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <EditText
+        android:id="@+id/etCoupleName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="שם הזוג (למשל: דנה ועומר)"
+        android:inputType="textPersonName"
+        android:textDirection="rtl"
+        android:gravity="right|center_vertical"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/etEventDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="תאריך האירוע (לחץ לבחירה)"
+        android:focusable="false"
+        android:clickable="true"
+        android:inputType="none"
+        android:layout_marginBottom="10dp" />
+
+    <CheckBox
+        android:id="@+id/cbTemplateSchedule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="התחל עם תבנית לו&quot;ז לדוגמה"
+        android:checked="true" />
+
+</LinearLayout>

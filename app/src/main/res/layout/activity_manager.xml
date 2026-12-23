@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="#F5F7F8">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ניהול אירועים, תפריט ולו&quot;ז"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1F2933"
+        android:gravity="center" />
+
+    <TextView
+        android:id="@+id/tvActiveEventBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="פעיל כרגע לאורחים: טוען..."
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#1B5E20"
+        android:gravity="center"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="10dp" />
+
+    <!-- כרטיס בחירת זוג וניהול האירוע -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="12dp"
+        android:elevation="2dp"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="בחר זוג לעריכה:"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/spEvents"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btnActivateEvent"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="הפעל לאורחים"
+                android:textSize="13sp"
+                app:backgroundTint="#1B5E20"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnAddEvent"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="+ זוג חדש"
+                android:textSize="13sp"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btnEditEvent"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="ערוך פרטי זוג"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnDeleteEvent"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="מחק זוג"
+                android:textSize="12sp"
+                android:textColor="#B71C1C"
+                app:strokeColor="#B71C1C"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnManageCatalog"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="ניהול מאגר המנות והעמדות של האולם"
+            android:textSize="12sp"
+            android:textColor="#0D47A1"
+            app:strokeColor="#0D47A1" />
+    </LinearLayout>
+
+    <!-- טאבים לקטגוריות -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnTabReception"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="עמדות"
+            android:textSize="11sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="2dp"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/btnTabChef"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="מנות שף"
+            android:textSize="11sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="2dp"
+            android:layout_marginHorizontal="3dp" />
+
+        <Button
+            android:id="@+id/btnTabMain"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="עיקריות"
+            android:textSize="11sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="2dp"
+            android:layout_marginHorizontal="3dp" />
+
+        <Button
+            android:id="@+id/btnTabSchedule"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="לו&quot;ז"
+            android:textSize="11sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="2dp"
+            android:layout_marginStart="3dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvManagerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מנות עיקריות"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#263238"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:id="@+id/tvManagerEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="עדיין לא נבחרו פריטים לזוג - לחץ על בחר מהמאגר למטה"
+        android:textSize="14sp"
+        android:textColor="#607D8B"
+        android:gravity="center"
+        android:padding="18dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvManagerItems"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/btnPickFromCatalog"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="2"
+            android:text="בחר מהמאגר"
+            android:textSize="14sp"
+            app:backgroundTint="#1B5E20"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btnAddItem"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="+ חדש"
+            android:textSize="13sp"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btnBackManager"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="חזרה"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</LinearLayout>

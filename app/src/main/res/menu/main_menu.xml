@@ -13,6 +13,11 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_manager"
+        android:title="ניהול תפריט ולו&quot;ז (מנהל)"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_change_guest"
         android:title="החלפת פרטי אורח"
         app:showAsAction="never" />

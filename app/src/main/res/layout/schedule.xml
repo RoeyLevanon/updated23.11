@@ -3,9 +3,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="#FAFAFA">
 
     <TextView
+        android:id="@+id/tvScheduleTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="לוח זמנים לאירוע"
@@ -13,6 +15,17 @@
         android:textStyle="bold"
         android:gravity="center"
         android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvScheduleEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="עדיין לא הוזן לוח זמנים לאירוע זה"
+        android:textSize="15sp"
+        android:textColor="#777777"
+        android:gravity="center"
+        android:padding="20dp"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSchedule"

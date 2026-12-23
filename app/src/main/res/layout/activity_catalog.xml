@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="#F5F7F8">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מאגר המנות והעמדות של אולם &quot;ימה&quot;"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1F2933"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ערוך כאן פעם אחת את ההיצע של האולם - לכל זוג חדש פשוט בוחרים מהרשימה"
+        android:textSize="13sp"
+        android:textColor="#546E7A"
+        android:gravity="center"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+
+        <Button
+            android:id="@+id/btnCatTabReception"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="עמדות"
+            android:textSize="12sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnCatTabChef"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="מנות שף"
+            android:textSize="12sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginHorizontal="4dp" />
+
+        <Button
+            android:id="@+id/btnCatTabMain"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:text="עיקריות"
+            android:textSize="12sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCatalogCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מאגר מנות עיקריות"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#263238"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:id="@+id/tvCatalogEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="אין עדיין פריטים במאגר בקטגוריה זו"
+        android:textSize="14sp"
+        android:textColor="#607D8B"
+        android:gravity="center"
+        android:padding="18dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCatalogItems"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/btnAddCatalogItem"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="2"
+            android:text="+ הוסף למאגר"
+            android:textSize="15sp"
+            app:backgroundTint="#1B5E20"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btnBackCatalog"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="חזרה"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</LinearLayout>

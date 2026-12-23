@@ -1,6 +1,6 @@
 package com.example.myapplication;
 
-public abstract class Menu {
+public abstract class Menu implements FirebaseEntity, Displayable {
     protected String id;
     protected String name;
     protected String description;
@@ -24,4 +24,29 @@ public abstract class Menu {
 
     // פולימורפיזם: כל תת-מחלקה מחזירה מידע ייחודי משלה
     public abstract String getCategoryDetails();
+
+    @Override
+    public String getEntityId() {
+        return id != null ? id : name;
+    }
+
+    @Override
+    public String getSummaryInfo() {
+        return name + " (" + getCategoryDetails() + ")";
+    }
+
+    @Override
+    public String getDisplayTitle() {
+        return name;
+    }
+
+    @Override
+    public String getDisplaySubtitle() {
+        return description;
+    }
+
+    @Override
+    public String getDisplayTag() {
+        return getCategoryDetails();
+    }
 }
